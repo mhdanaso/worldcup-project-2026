@@ -496,8 +496,8 @@ section[id] {
   text-align: center;
   padding: calc(var(--s11) + var(--s10)) var(--s6) var(--s12);
   overflow: hidden;
-  background: #060610;
-  background-image: url('file:///C:/Users/ACER/.gemini/antigravity/brain/ffbc16a7-49fa-4820-bc7e-845667704d44/media__1780503575794.jpg');
+  background: #0a0e1a;
+  background-image: url('../img/hero-bg.jpg');
   background-size: cover;
   background-position: center 30%;
   background-attachment: fixed;
@@ -914,7 +914,7 @@ section {
    SCHEDULE SECTION
    ══════════════════════════════════════════════════════════════════ */
 .schedule-section {
-  background-image: url('file:///C:/Users/ACER/.gemini/antigravity/brain/ffbc16a7-49fa-4820-bc7e-845667704d44/media__1780502586706.jpg');
+  background-image: url('../img/schedule-bg.jpg');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -2214,6 +2214,9 @@ section {
 
 /* ── Mobile (≤768px) ──────────────────────────────────────────── */
 @media (max-width: 768px) {
+  /* Remove tap highlight on mobile browsers */
+  * { -webkit-tap-highlight-color: transparent; }
+
   /* Nav goes hamburger */
   .nav-links {
     position: fixed;
@@ -2242,35 +2245,41 @@ section {
     padding: var(--s4) 0;
     border-bottom: 1px solid var(--border-subtle);
     width: 100%;
+    font-size: 0.9rem;
   }
 
   .nav-link::after { display: none; }
   .nav-toggle { display: flex; }
 
-  /* Hero adjustments */
+  /* Hero — fixed bg doesn't work on iOS */
   .hero {
     background-attachment: scroll;
     padding-top: calc(var(--s11) + var(--s6));
   }
 
-  .hero-logo { height: 80px; }
-  .hero-stats { gap: var(--s6); }
-  .stat-number { font-size: 2rem; }
+  .hero-logo { height: 70px; }
+  .hero-title { font-size: clamp(2.4rem, 10vw, 4rem); }
+  .hero-slogan { font-size: 1rem; letter-spacing: 2px; }
+  .hero-hosts { font-size: 0.8rem; }
+  .hero-stats { gap: var(--s5); }
+  .stat-number { font-size: 1.8rem; }
+  .stat-label { font-size: 0.68rem; }
   .hero-scroll-indicator { display: none; }
 
-  .countdown-item { width: 62px; height: 68px; }
-  .countdown-number { font-size: 1.7rem; }
-  .countdown-separator { font-size: 1.4rem; }
+  .countdown-item { width: 58px; height: 64px; }
+  .countdown-number { font-size: 1.5rem; }
+  .countdown-separator { font-size: 1.2rem; }
 
   /* Section sizing */
-  section { padding: var(--s12) 0; }
-  .section-title { font-size: 1.7rem; letter-spacing: 2px; }
-  .section-header { margin-bottom: var(--s8); }
+  section { padding: var(--s10) 0; }
+  .section-title { font-size: 1.5rem; letter-spacing: 2px; }
+  .section-header { margin-bottom: var(--s6); }
 
-  /* Filter bar */
+  /* Filter bar — unstick on mobile */
   .filter-bar {
     position: static;
     padding: var(--s4);
+    border-radius: var(--r-md);
   }
 
   .filter-bar-inner {
@@ -2278,52 +2287,106 @@ section {
     gap: var(--s3);
   }
 
-  .search-input { width: 100%; }
-  .filter-select { width: 100%; }
+  .search-input { width: 100%; min-height: 44px; }
+  .filter-select { width: 100%; min-height: 44px; font-size: 16px; /* Prevent iOS zoom */ }
+
+  /* Filter pills — horizontally scrollable */
+  .filter-pills {
+    display: flex;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: var(--s2);
+    padding-bottom: 2px;
+  }
+  .filter-pills::-webkit-scrollbar { display: none; }
+  .filter-pills .filter-btn {
+    flex-shrink: 0;
+    min-height: 40px;
+    padding: var(--s2) var(--s4);
+  }
 
   /* Match grid single column */
   .matches-grid { grid-template-columns: 1fr; }
 
-  /* Card teams stack vertically on very small cards is not needed,
-     but shrink names */
-  .card-team-name { font-size: 0.95rem; max-width: 100px; }
-  .card-center { padding: 0 var(--s3); min-width: 70px; }
-  .match-time-display { font-size: 1.15rem; }
+  /* Card names */
+  .card-team-name { font-size: 0.85rem; max-width: 90px; }
+  .card-center { padding: 0 var(--s2); min-width: 64px; }
+  .match-time-display { font-size: 1rem; padding: 2px 8px; }
 
-  /* Groups & venues single column */
+  /* Groups single column */
   .groups-grid { grid-template-columns: 1fr; }
-  .venues-grid { grid-template-columns: 1fr; }
   .fav-dashboard-grid { grid-template-columns: 1fr; }
 
+  /* All fixed backgrounds → scroll on mobile (iOS fix) */
+  .schedule-section,
+  .schedule-section::before {
+    background-attachment: scroll !important;
+  }
+  .groups-section::before,
+  .favorites-section::before,
+  .predictions-section::before {
+    background-attachment: scroll !important;
+  }
+
   /* Footer */
-  .footer-main { flex-direction: column; align-items: flex-start; }
-  .footer-links-row { flex-wrap: wrap; }
+  .footer-main { flex-direction: column; align-items: flex-start; gap: var(--s4); }
+  .footer-links-row { flex-wrap: wrap; gap: var(--s3); }
 
   /* Modal */
-  .match-modal { max-width: 100%; border-radius: var(--r-lg); }
-  .modal-content { padding: var(--s8) var(--s5) var(--s5); }
-  .modal-flag { width: 48px; height: 33px; }
-  .modal-score { font-size: 2rem; }
-  .modal-time { font-size: 1.6rem; }
+  .match-modal { max-width: 100%; margin: var(--s4); border-radius: var(--r-lg); }
+  .modal-content { padding: var(--s6) var(--s4) var(--s4); }
+  .modal-flag { width: 44px; height: 30px; }
+  .modal-score { font-size: 1.8rem; }
+  .modal-time { font-size: 1.4rem; }
+
+  /* Scroll-to-top bigger touch target */
+  .scroll-top { width: 48px; height: 48px; font-size: 1.4rem; }
 }
 
 /* ── Small Mobile (≤480px) ───────────────────────────────────── */
 @media (max-width: 480px) {
-  .container { padding: 0 var(--s4); }
-  .hero-stats { flex-wrap: wrap; justify-content: center; gap: var(--s5); }
-  .hero-countdown { flex-wrap: wrap; justify-content: center; }
-  .countdown-item { width: 56px; height: 62px; }
-  .countdown-number { font-size: 1.4rem; }
-  .countdown-separator { font-size: 1.1rem; }
-  .match-card { padding: var(--s4); }
-  .card-team-name { font-size: 0.85rem; max-width: 80px; }
-  .flag-img, .team-flag { width: 36px; height: 24px; }
-  .score { font-size: 1.5rem; }
-  .stat-number { font-size: 1.6rem; }
-  .stat-label { font-size: 0.65rem; }
-  .fav-team-name { font-size: 1.1rem; }
-  .fav-flag { width: 44px; height: 30px; }
-  .venues-country-tabs { gap: var(--s1); }
+  .container { padding: 0 var(--s3); }
+
+  /* Hero */
+  .hero { padding-top: calc(var(--s11) + var(--s4)); padding-bottom: var(--s8); }
+  .hero-logo { height: 56px; }
+  .hero-title { font-size: clamp(2rem, 12vw, 3rem); }
+  .hero-slogan { font-size: 0.85rem; letter-spacing: 1.5px; }
+  .hero-hosts { font-size: 0.72rem; letter-spacing: 1px; }
+  .hero-stats { flex-wrap: wrap; justify-content: center; gap: var(--s4); }
+  .hero-countdown { flex-wrap: wrap; justify-content: center; gap: var(--s2); }
+  .countdown-item { width: 52px; height: 58px; }
+  .countdown-number { font-size: 1.3rem; }
+  .countdown-separator { font-size: 1rem; }
+  .stat-number { font-size: 1.5rem; }
+  .stat-label { font-size: 0.6rem; }
+
+  /* Cards */
+  .match-card { padding: var(--s3); }
+  .card-team-name { font-size: 0.78rem; max-width: 72px; }
+  .flag-img, .team-flag { width: 28px; height: 19px; }
+  .card-center { min-width: 56px; }
+  .match-time-display { font-size: 0.9rem; padding: 2px 6px; }
+  .score { font-size: 1.3rem; }
+  .card-footer { padding-top: var(--s1); }
+  .card-stage, .card-venue { font-size: 0.6rem; }
+
+  /* Favorites */
+  .fav-team-name { font-size: 1rem; }
+  .fav-flag { width: 40px; height: 27px; }
+
+  /* Predictions */
+  .pred-card { padding: var(--s2) var(--s3); }
+  .pred-team-name { font-size: 0.75rem; }
+  .pred-score-input { width: 34px; height: 34px; font-size: 0.95rem; }
+  .pred-save-btn { font-size: 0.72rem; padding: var(--s2) var(--s3); }
+
+  /* Section titles */
+  .section-title { font-size: 1.3rem; letter-spacing: 1.5px; }
+
+  /* Scroll-to-top */
+  .scroll-top { bottom: var(--s4); right: var(--s4); }
 }
 
 
