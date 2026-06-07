@@ -2217,39 +2217,16 @@ section {
   /* Remove tap highlight on mobile browsers */
   * { -webkit-tap-highlight-color: transparent; }
 
-  /* Nav goes hamburger */
-  .nav-links {
-    position: fixed;
-    top: var(--s11);
-    right: -280px;
-    width: 260px;
-    height: calc(100vh - var(--s11));
-    height: calc(100dvh - var(--s11));
-    background: var(--bg-secondary);
-    border-left: 1px solid var(--border-subtle);
-    flex-direction: column;
-    padding: var(--s8) var(--s6);
-    gap: 0;
-    transition: right var(--dur-slow) var(--ease-out);
-    z-index: 999;
-    overflow-y: auto;
-  }
+  /* Hide top nav links & hamburger — bottom nav takes over */
+  .nav-links { display: none !important; }
+  .nav-toggle { display: none !important; }
 
-  .nav-links.open {
-    right: 0;
-    box-shadow: -8px 0 32px rgba(0,0,0,0.5);
-  }
+  /* Show bottom nav */
+  .bottom-nav { display: flex; }
 
-  .nav-link {
-    height: auto;
-    padding: var(--s4) 0;
-    border-bottom: 1px solid var(--border-subtle);
-    width: 100%;
-    font-size: 0.9rem;
-  }
-
-  .nav-link::after { display: none; }
-  .nav-toggle { display: flex; }
+  /* Add bottom padding so content isn't hidden behind bottom nav */
+  body { padding-bottom: 72px; }
+  footer { margin-bottom: 0; }
 
   /* Hero — fixed bg doesn't work on iOS */
   .hero {
@@ -3139,6 +3116,93 @@ section {
   z-index: -1;
   pointer-events: none;
 }
+
+/* ══════════════════════════════════════════════════════════════════
+   MOBILE BOTTOM NAVIGATION BAR
+   ══════════════════════════════════════════════════════════════════ */
+
+/* Hidden on desktop */
+.bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-subtle);
+  justify-content: space-around;
+  align-items: center;
+  padding: 6px 0;
+  padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px));
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 -2px 16px rgba(0, 0, 0, 0.25);
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px 0;
+  flex: 1;
+  text-decoration: none;
+  color: var(--text-muted);
+  transition: color 0.2s ease, transform 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+  position: relative;
+}
+
+.bottom-nav-item.active {
+  color: var(--accent-gold);
+}
+
+.bottom-nav-item.active::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 32px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--accent-gold);
+}
+
+.bottom-nav-item:active {
+  transform: scale(0.92);
+}
+
+.bottom-nav-icon {
+  width: 22px;
+  height: 22px;
+  stroke-width: 1.8;
+  transition: transform 0.2s ease;
+}
+
+.bottom-nav-item.active .bottom-nav-icon {
+  transform: translateY(-1px);
+  stroke-width: 2.2;
+}
+
+.bottom-nav-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* Scroll-to-top must sit above bottom nav on mobile */
+@media (max-width: 768px) {
+  .scroll-top {
+    bottom: 80px;
+  }
+}
+
 
 /* ══════════════════════════════════════════════════════════════════
    HEAD-TO-HEAD COMPARISON SECTION

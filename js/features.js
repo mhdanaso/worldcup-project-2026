@@ -336,6 +336,63 @@
   // ─── Service Worker Registration (for PWA capabilities) ─
   // Disabled for simplicity; can be enabled for offline support
 
+  // ─── Mobile Bottom Navigation ───────────────────────
+  const bottomNav = document.getElementById('bottom-nav');
+  if (bottomNav) {
+    const bottomItems = bottomNav.querySelectorAll('.bottom-nav-item');
+
+    // Map sections for scroll tracking
+    const sectionMap = [
+      { id: 'hero', selector: '.hero' },
+      { id: 'schedule', selector: '#schedule' },
+      { id: 'h2h', selector: '#h2h' },
+      { id: 'predictions', selector: '#predictions' },
+      { id: 'favorites-section', selector: '#favorites-section' },
+    ];
+
+    function setActiveBottom(sectionId) {
+      bottomItems.forEach(item => {
+        item.classList.toggle('active', item.dataset.section === sectionId);
+      });
+    }
+
+    // Click handlers
+    bottomItems.forEach(item => {
+      item.addEventListener('click', (e) => {
+        e.preventDefault();
+        const section = item.dataset.section;
+        setActiveBottom(section);
+
+        if (section === 'hero') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          const el = document.getElementById(section);
+          if (el) {
+            const offset = 60; // top navbar height
+            const y = el.getBoundingClientRect().top + window.pageYOffset - offset;
+            window.scrollTo({ top: y, behavior: 'smooth' });
+          }
+        }
+      });
+    });
+
+    // Scroll-based active tracking
+    const observerOptions = { rootMargin: '-20% 0px -60% 0px' };
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.id || (entry.target.classList.contains('hero') ? 'hero' : null);
+          if (id) setActiveBottom(id);
+        }
+      });
+    }, observerOptions);
+
+    sectionMap.forEach(({ selector }) => {
+      const el = document.querySelector(selector);
+      if (el) sectionObserver.observe(el);
+    });
+  }
+
   console.log('🏆 FIFA World Cup 2026 — Features loaded successfully');
   console.log('💡 Tip: Press "/" to search, "t" to toggle theme');
 })();
