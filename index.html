@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FIFA World Cup 2026 — Complete match schedule with IST timings, live scores, group standings, venues. Canada • Mexico • USA.">
+  <meta name="keywords" content="FIFA World Cup 2026, match schedule, IST timings, live scores, football, soccer">
+  <title>FIFA World Cup 2026™ — Live Scores &amp; Schedule (IST)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>">
+</head>
+<body>
+  <!-- SVG Filter to remove dark grey checkerboard background -->
+  <svg width="0" height="0" style="position:absolute; pointer-events:none;">
+    <filter id="remove-checkerboard" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="
+        1 0 0 0 0
+        0 1 0 0 0
+        0 0 1 0 0
+        0.33 0.33 0.33 0 0" result="lum"/>
+      <feComponentTransfer in="lum" result="thresh">
+        <feFuncA type="discrete" tableValues="0 1 1 1"/>
+      </feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="thresh" operator="in"/>
+    </filter>
+  </svg>
+
+  <!-- Animated Background -->
+  <div class="bg-animation" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="main-nav">
+    <div class="nav-content container">
+      <a href="#" class="nav-logo" id="nav-logo">
+        <img src="file:///C:/Users/ACER/.gemini/antigravity/brain/ffbc16a7-49fa-4820-bc7e-845667704d44/media__1780573606263.png" alt="FIFA World Cup 2026 Logo" class="nav-logo-img">
+        <span class="logo-text">FIFA WC 2026</span>
+      </a>
+      <div class="nav-links" id="nav-links">
+        <a href="#live-section" class="nav-link" data-section="live-section">
+          Live
+          <span class="live-indicator" id="nav-live-dot" style="display:none;"></span>
+        </a>
+        <a href="#schedule" class="nav-link active" data-section="schedule">Schedule</a>
+        <a href="#groups" class="nav-link" data-section="groups">Groups</a>
+
+        <a href="#predictions" class="nav-link" data-section="predictions">Predictions</a>
+        <a href="#favorites-section" class="nav-link" data-section="favorites-section">
+          My Teams
+          <span class="nav-favorites-badge" id="favorites-count" style="display:none;">0</span>
+        </a>
+      </div>
+      <div class="nav-actions">
+        <div class="tz-selector" id="tz-selector">
+          <button class="tz-btn active" data-tz="IST">IST</button>
+          <button class="tz-btn" data-tz="LOCAL">Local</button>
+          <button class="tz-btn" data-tz="UTC">UTC</button>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+          <span class="theme-icon" id="theme-icon">☾</span>
+        </button>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation">
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+          <span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content container">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        June 11 — July 19, 2026
+      </div>
+
+      <img src="file:///C:/Users/ACER/.gemini/antigravity/brain/ffbc16a7-49fa-4820-bc7e-845667704d44/media__1780573606263.png" alt="FIFA World Cup 2026" class="hero-logo">
+
+      <h1 class="hero-title">
+        <span class="title-fifa">FIFA</span>
+        <span class="title-wc">WORLD CUP</span>
+        <span class="title-year">2026</span>
+      </h1>
+      <p class="hero-slogan">WE ARE 26™</p>
+      <p class="hero-hosts">Canada · Mexico · USA</p>
+
+      <!-- Countdown Timer -->
+      <div class="hero-countdown" id="countdown">
+        <div class="countdown-item">
+          <span class="countdown-number" id="countdown-days">00</span>
+          <span class="countdown-label">Days</span>
+        </div>
+        <div class="countdown-separator">:</div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="countdown-hours">00</span>
+          <span class="countdown-label">Hours</span>
+        </div>
+        <div class="countdown-separator">:</div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="countdown-minutes">00</span>
+          <span class="countdown-label">Minutes</span>
+        </div>
+        <div class="countdown-separator">:</div>
+        <div class="countdown-item">
+          <span class="countdown-number" id="countdown-seconds">00</span>
+          <span class="countdown-label">Seconds</span>
+        </div>
+      </div>
+      <p class="countdown-label-text" id="countdown-label">until the tournament begins</p>
+
+      <!-- Stats Bar -->
+      <div class="hero-stats">
+        <div class="stat-item animate-in">
+          <span class="stat-number">48</span>
+          <span class="stat-label">Teams</span>
+        </div>
+        <div class="stat-item animate-in">
+          <span class="stat-number">104</span>
+          <span class="stat-label">Matches</span>
+        </div>
+        <div class="stat-item animate-in">
+          <span class="stat-number">16</span>
+          <span class="stat-label">Cities</span>
+        </div>
+        <div class="stat-item animate-in">
+          <span class="stat-number">3</span>
+          <span class="stat-label">Countries</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <span>Scroll to explore</span>
+      <div class="scroll-arrow">↓</div>
+    </div>
+  </section>
+
+  <!-- Live / Today's Matches Section -->
+  <section class="live-section" id="live-section">
+    <div class="container">
+      <div class="section-header animate-in">
+        <h2 class="section-title">Live &amp; Today</h2>
+        <p class="section-subtitle" id="live-subtitle">Matches happening now and coming up today</p>
+      </div>
+      <div class="api-status" id="api-status" style="display:none;">
+        <span class="api-dot"></span>
+        <span id="api-status-text">Connected to live API</span>
+        <span class="api-updated" id="api-updated"></span>
+      </div>
+      <div class="live-matches-container" id="live-matches-container">
+        <div class="no-live-matches" id="no-live-matches">
+          <div class="no-live-icon">⚽</div>
+          <h3>No matches right now</h3>
+          <p>Check back when the tournament starts on June 11, 2026</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Match Schedule Section -->
+  <section class="schedule-section" id="schedule">
+    <div class="container">
+      <div class="section-header animate-in">
+        <h2 class="section-title">Match Schedule</h2>
+        <p class="section-subtitle">All 104 matches with timings in IST — Filter by group, team, or date</p>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar glass" id="filter-bar">
+        <div class="filter-bar-inner">
+          <div class="filter-group">
+            <label class="filter-label">Search</label>
+            <div class="search-wrapper">
+              <span class="search-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+              </span>
+              <input type="text" class="search-input" id="search-input" placeholder="Search teams...">
+            </div>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label">Stage</label>
+            <div class="filter-pills" id="stage-filter">
+              <button class="filter-btn active" data-stage="all">All</button>
+              <button class="filter-btn" data-stage="group">Groups</button>
+              <button class="filter-btn" data-stage="round32">R32</button>
+              <button class="filter-btn" data-stage="round16">R16</button>
+              <button class="filter-btn" data-stage="quarter">QF</button>
+              <button class="filter-btn" data-stage="semi">SF</button>
+              <button class="filter-btn" data-stage="final">Final</button>
+            </div>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label">Group</label>
+            <select class="filter-select" id="group-filter">
+              <option value="all">All Groups</option>
+              <option value="A">Group A</option>
+              <option value="B">Group B</option>
+              <option value="C">Group C</option>
+              <option value="D">Group D</option>
+              <option value="E">Group E</option>
+              <option value="F">Group F</option>
+              <option value="G">Group G</option>
+              <option value="H">Group H</option>
+              <option value="I">Group I</option>
+              <option value="J">Group J</option>
+              <option value="K">Group K</option>
+              <option value="L">Group L</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label">Date</label>
+            <select class="filter-select" id="date-filter">
+              <option value="all">All Dates</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <button class="filter-btn btn-favorites-filter" id="favorites-filter-btn" title="Show only my teams' matches">
+              ★ My Teams
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Matches Container -->
+      <div class="matches-container" id="matches-container">
+        <div class="loading-state" id="loading-state">
+          <div class="loading-spinner"></div>
+          <p>Loading matches...</p>
+        </div>
+      </div>
+
+      <!-- No Results -->
+      <div class="no-results hidden" id="no-results">
+        <span class="no-results-icon">⚽</span>
+        <h3>No matches found</h3>
+        <p>Try adjusting your filters or search query</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Groups Section -->
+  <section class="groups-section" id="groups">
+    <div class="container">
+      <div class="section-header animate-in">
+        <h2 class="section-title">Group Standings</h2>
+        <p class="section-subtitle">48 teams across 12 groups — top 2 + best 8 third-placed teams advance</p>
+      </div>
+      <div class="groups-grid" id="groups-grid">
+        <!-- Dynamically rendered by app.js -->
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Favorites / My Teams Section (Enhanced) -->
+  <section class="favorites-section" id="favorites-section">
+    <div class="container">
+      <div class="section-header animate-in">
+        <h2 class="section-title">My Teams</h2>
+        <p class="section-subtitle">Follow your favorite teams — see their schedule, group position, and next match</p>
+      </div>
+
+      <!-- Team Picker -->
+      <div class="favorites-teams-picker" id="teams-picker">
+        <!-- Dynamically rendered team chips -->
+      </div>
+
+      <!-- Favorites Dashboard -->
+      <div class="favorites-dashboard" id="favorites-dashboard" style="display:none;">
+        <div class="fav-dashboard-grid" id="fav-dashboard-grid">
+          <!-- Team cards rendered here -->
+        </div>
+      </div>
+
+      <!-- Favorites Matches -->
+      <div class="favorites-matches" id="favorites-matches">
+        <div class="no-favorites" id="no-favorites">
+          <span class="no-favorites-icon">★</span>
+          <h3>No favorite teams selected</h3>
+          <p>Tap any team above to start tracking their matches, group position, and schedule</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Predictions Section -->
+  <section class="predictions-section" id="predictions">
+    <div class="container">
+      <div class="section-header animate-in">
+        <h2 class="section-title">Predictions</h2>
+        <p class="section-subtitle">Predict match scores and compete for points — Exact Score = 10pts · Correct GD = 5pts · Correct Result = 3pts</p>
+      </div>
+
+      <!-- Predictions Dashboard -->
+      <div class="pred-dashboard-wrapper" id="pred-dashboard">
+        <!-- Rendered by predictions.js -->
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="pred-filter-bar glass" id="pred-filter-bar">
+        <!-- Rendered by predictions.js -->
+      </div>
+
+      <!-- Prediction Cards -->
+      <div class="pred-matches-container" id="pred-matches-container">
+        <!-- Rendered by predictions.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Match Detail Modal -->
+  <div class="match-modal-overlay" id="match-modal" style="display:none;">
+    <div class="match-modal glass">
+      <button class="modal-close" id="modal-close">&times;</button>
+      <div class="modal-content" id="modal-content">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer" id="footer">
+    <div class="footer-content container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <img src="https://upload.wikimedia.org/wikipedia/en/thumb/5/5c/2026_FIFA_World_Cup_emblem.svg/80px-2026_FIFA_World_Cup_emblem.svg.png" alt="FIFA World Cup 2026" class="footer-logo-img" width="40" height="40">
+          <div>
+            <span class="footer-logo">FIFA World Cup 2026</span>
+            <p class="footer-tagline">48 teams · 104 matches · 3 countries</p>
+          </div>
+        </div>
+        <div class="footer-links-row">
+          <a href="#schedule" class="footer-link">Schedule</a>
+          <a href="#groups" class="footer-link">Groups</a>
+
+          <a href="#favorites-section" class="footer-link">My Teams</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>All match times shown in IST (UTC+5:30) · Fan-made site, not affiliated with FIFA</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll to Top Button -->
+  <button class="scroll-top" id="scroll-top" aria-label="Scroll to top">↑</button>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/predictions.js"></script>
+  <script src="js/features.js"></script>
+</body>
+</html>
