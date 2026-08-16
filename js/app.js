@@ -1,7 +1,7 @@
 /**
  * FIFA World Cup 2026 — Core Application Logic
  * Renders matches, groups, venues, live section, favorites dashboard
- * Integrates with worldcup26.ir live API with local data fallback
+ * Integrates with football-data.org v4 live API with local data fallback
  */
 
 (function () {
@@ -476,6 +476,15 @@
       const standingsHTML = group.teams.map((code, idx) => {
         const team = TEAMS[code];
         if (!team) return '';
+        // Use live standings data if available, otherwise show zeros
+        const stats = group.standings
+          ? group.standings.find(s => s.code === code)
+          : null;
+        const played = stats ? stats.played : 0;
+        const won = stats ? stats.won : 0;
+        const draw = stats ? stats.draw : 0;
+        const lost = stats ? stats.lost : 0;
+        const pts = stats ? stats.points : 0;
         return `
           <div class="standings-row${idx < 2 ? ' qualified' : ''}${isFavorite(code) ? ' is-fav' : ''}">
             <span class="standings-pos">${idx + 1}</span>
@@ -483,11 +492,11 @@
               ${getFlagImg(code, team.name, 'standings-flag')}
               <span>${team.name}</span>
             </span>
-            <span class="standings-stat">0</span>
-            <span class="standings-stat">0</span>
-            <span class="standings-stat">0</span>
-            <span class="standings-stat">0</span>
-            <span class="standings-pts">0</span>
+            <span class="standings-stat">${played}</span>
+            <span class="standings-stat">${won}</span>
+            <span class="standings-stat">${draw}</span>
+            <span class="standings-stat">${lost}</span>
+            <span class="standings-pts">${pts}</span>
             <button class="fav-btn${isFavorite(code) ? ' active' : ''}" data-team="${code}" title="Follow ${team.name}">★</button>
           </div>
         `;
@@ -705,7 +714,7 @@
     });
   }
 
-  // ─── API Integration ───────────────────────────────
+  // ─── API Integration (football-data.org v4) ────────
   async function tryConnectAPI() {
     if (typeof WC_API === 'undefined') return;
     const statusEl = document.getElementById('api-status');
@@ -713,23 +722,46 @@
     const updatedEl = document.getElementById('api-updated');
 
     try {
-      const matches = await WC_API.fetchMatches();
+      // Fetch matches and standings in parallel
+      const [matches, standings] = await Promise.all([
+        WC_API.fetchMatches(),
+        WC_API.fetchGroups(),
+      ]);
+
       if (matches && matches.length > 0) {
+        // Merge live data into local arrays so all existing render functions work
+        WC_API.mergeMatchesIntoLocal(matches);
         state.apiConnected = true;
+
         if (statusEl) statusEl.style.display = 'flex';
-        if (statusText) statusText.textContent = 'Connected to live API';
+        if (statusText) statusText.textContent = 'Connected to football-data.org';
         if (updatedEl) updatedEl.textContent = 'Just now';
 
-        // Start polling
+        // Merge standings if available
+        if (standings) {
+          WC_API.mergeStandingsIntoLocal(standings);
+        }
+
+        // Re-render everything with fresh data
+        renderMatches();
+        renderGroups();
+        renderLiveSection();
+        renderFavoritesSection();
+
+        // Start polling for live updates
         WC_API.startPolling((newMatches) => {
+          WC_API.mergeMatchesIntoLocal(newMatches);
           if (updatedEl) updatedEl.textContent = WC_API.getStatus().lastUpdatedText;
+          renderMatches();
+          renderGroups();
           renderLiveSection();
+          renderFavoritesSection();
         });
 
-        showToast('Connected to live match API', 'success');
+        showToast('Connected to football-data.org live API', 'success');
       }
     } catch (err) {
-      console.warn('[App] API connection failed, using local data');
+      console.warn('[App] football-data.org connection failed, using local data:', err.message);
       if (statusEl) statusEl.style.display = 'none';
     }
   }
